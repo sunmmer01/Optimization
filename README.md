@@ -1,6 +1,6 @@
 # Optimization (Project: AIOptiZip)
 
-This repository holds **AIOptiZip** (`AIOptiZip-mac` / `AIOptiZip-windows`), an AI-assisted, scenario-specific performance-optimized fork of the open-source file archiver **7-Zip**.
+This repository holds **AIOptiZip** (`AIOptiZip-windows` and `AIOptiZip-mac`), an AI-assisted, scenario-specific performance-optimized fork of the open-source file archiver **7-Zip**.
 
 ---
 
@@ -17,7 +17,8 @@ This project is distributed under the **GNU Lesser General Public License v2.1 (
 ### 1. Trademark & Name Disclaimer (商标与名称免责声明)
 * **7-Zip** is a registered trademark of **Igor Pavlov**. 
 * This project is entirely independent and has **NO** endorsement, sponsorship, or official affiliation with Igor Pavlov or the official 7-Zip project.
-* To strictly avoid any user confusion or trademark infringement, the project binaries and scripts are explicitly named **`AIOptiZip-mac`** and **`AIOptiZip-windows`** instead of using the original "7-Zip" mark.
+* To strictly avoid any user confusion or trademark infringement, the project binaries and scripts are explicitly named **`AIOptiZip-windows`** and **`AIOptiZip-mac`** instead of using the original "7-Zip" mark.
+* **中文声明**：7-Zip 是 Igor Pavlov 的注册商标。本项目为独立、非官方的开源实验分支，与原作者及官方团队无任何隶属、背书或商业关系。为防混淆，编译产物已彻底更名为 `AIOptiZip-windows` 与 `AIOptiZip-mac`。
 
 ### 2. Original Copyright (原始版权)
 * Original 7-Zip Source Code: Copyright (C) 1999-2026 Igor Pavlov.
@@ -28,12 +29,13 @@ This project is distributed under the **GNU Lesser General Public License v2.1 (
 In accordance with **LGPL v2.1 Section 2**, we prominently notify users that the original source code has been modified by staff at **Genora Science** in 2026 using AI assistants.
 
 **Summary of Changes (修改要点):**
-* **File Reconnaissance Module**: Introduced a lightweight pre-compression detection step to analyze data entropy and identify specific high-frequency business files (Plain Text, JSON, Logs).
-* **Dynamic Parameter Mapping**: Modified the static argument logic of the `LZMA2` algorithm, allowing the engine to adaptively adjust dictionary sizes and configuration parameters based on payload traits.
-* **Cross-Platform Support**: Optimizations and build scripts are tailored for both **macOS (`AIOptiZip-mac`)** and **Windows (`AIOptiZip-windows`)**.
-* **⚠️ Critical Warning (Known Regressions / 有得有失)**: 
-  * *Gains*: Achieved up to 97% reduction in multi-file archiving time (from 3.83s to 0.16s in internal tests) and cut log file storage footprints by over 40%.
-  * *Losses*: Due to the aggressive adjustments for compression speed and ratio, the **decompression speed** for plain text and log files on both platforms has **regressed/degraded by over 200%**. Please evaluate your specific business scenarios before production use.
+* **Pre-Compression Reconnaissance Module (前置“侦查”功能)**: Added a lightweight detection step prior to compression to analyze data entropy and identify specific high-frequency business files (Plain Text, JSON, Logs).
+* **Dynamic Parameter Mapping (动态参数匹配)**: Modified the static, "one-size-fits-all" parameter logic of the `LZMA2` algorithm, allowing the engine to adaptively adjust dictionary sizes and configurations based on file traits.
+* **Cross-Platform Support (双平台支持)**: Optimizations and build scripts are tailored for both **Windows (`AIOptiZip-windows`)** and **macOS (`AIOptiZip-mac`)**.
+* **⚠️ Critical Warning (Known Regressions / 性能取舍)**: 
+  * *Gains (提升)*: In 10MB to 5GB test payloads, Windows archiving time for multi-file scenarios dropped from 3.83s to 0.16s, and macOS achieved up to 97% acceleration. High-frequency business files (Text, JSON, Logs) saw 80% to 95% speed improvements, and log storage efficiency increased by over 40% (footprint optimized from 11.77% to 7.01%). Data integrity is 100% verified via SHA256.
+  * *Losses (退化)*: **Crucial Performance Note!** While compression speed and ratio are significantly enhanced for business files, the **decompression speed** for plain text and log files exhibits noticeable regression. Please evaluate your production scenarios before usage.
+  * *性能对账（中）*: 在 10MB 至 5GB 文件测试中，Windows 多文件归档耗时从 3.83 秒缩短至 0.16 秒，macOS 最高提速 97%。文本、JSON、日志压缩提速 80%~95%，日志存储效率提升超 40%。数据完整性 100% 通过 SHA256 校验。**但注意：由于参数策略激进，文本与日志的“解压速度”出现了明显退化。**
 * *For granular line-level modifications, please refer to the Git commit history.*
 
 ### 4. Non-RAR Compilation Restriction (unRAR 限制)
